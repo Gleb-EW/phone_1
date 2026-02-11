@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalog</title>
+</head>
+<body>
+    <h1>Catalog of Phones</h1>
+
+    <div>
+        <a href="?sort=name">Sort by Name</a> |
+        <a href="?sort=min_price">Sort by Price ↑</a> |
+        <a href="?sort=max_price">Sort by Price ↓</a>
+    </div>
+
+    <ul>
+        {% for phone in phones %}
+            <li>
+                <a href="/catalog/{{ phone.slug }}/">{{ phone.name }}</a> -
+                {{ phone.price }} ₽
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
